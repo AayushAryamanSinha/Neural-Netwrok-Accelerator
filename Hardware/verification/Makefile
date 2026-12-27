@@ -82,6 +82,30 @@ ifeq ($(DUT),requantization_array)
 
 endif
 
+# Weight memory verification
+ifeq ($(DUT),weight_memory)
+
+    VERILOG_SOURCES = ../rtl/weight_memory.sv
+
+    COCOTB_TOPLEVEL = weight_memory
+    COCOTB_TEST_MODULES = test_weight_memory
+
+    COMPILE_ARGS += -GMEM_FILE=\"../memory/weights.mem\"
+
+endif 
+
+# Bias memory verification
+ifeq ($(DUT),bias_memory)
+
+    VERILOG_SOURCES = ../rtl/bias_memory.sv
+
+    COCOTB_TOPLEVEL = bias_memory
+    COCOTB_TEST_MODULES = test_bias_memory
+
+    COMPILE_ARGS += -GMEM_FILE=\"../memory/bias.mem\"
+
+endif
+
 # Waveform generation
 EXTRA_ARGS += --trace --trace-structs
 
