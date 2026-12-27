@@ -57,6 +57,29 @@ ifeq ($(DUT),matrix_multiplier)
 
     COMPILE_ARGS += -GSIZE=$(SIZE)
 
+endif 
+
+# Requantization verification
+ifeq ($(DUT),requantization)
+
+    VERILOG_SOURCES = ../rtl/requantization.sv
+
+    COCOTB_TOPLEVEL = requantization
+    COCOTB_TEST_MODULES = test_requantization
+
+endif 
+
+# Requantization array verification
+ifeq ($(DUT),requantization_array)
+
+    VERILOG_SOURCES = ../rtl/requantization.sv
+    VERILOG_SOURCES += ../rtl/requantization_array.sv
+
+    COCOTB_TOPLEVEL = requantization_array
+    COCOTB_TEST_MODULES = test_requantization_array
+
+    COMPILE_ARGS += -GSIZE=$(SIZE)
+
 endif
 
 # Waveform generation

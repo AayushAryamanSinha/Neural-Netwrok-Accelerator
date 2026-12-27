@@ -11,7 +11,8 @@ module processing_element #(parameter int DATA_WIDTH = 8, parameter int ACC_WIDT
 
     // Acc_new = Acc_old + (a_in*b_in)
     output logic signed [ACC_WIDTH - 1:0] acc_out;  
-
+    
+    (* use_dsp = "yes" *)
     logic signed [(2*DATA_WIDTH ) -1:0] product; 
     logic signed [ACC_WIDTH - 1:0] product_ext;
 
