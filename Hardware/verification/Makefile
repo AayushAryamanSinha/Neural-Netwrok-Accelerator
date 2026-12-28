@@ -104,6 +104,46 @@ ifeq ($(DUT),bias_memory)
 
     COMPILE_ARGS += -GMEM_FILE=\"../memory/bias.mem\"
 
+endif 
+
+ifeq ($(DUT),activation_memory) 
+
+    VERILOG_SOURCES = ../rtl/activation_memory.sv
+
+    COCOTB_TOPLEVEL = activation_memory
+    COCOTB_TEST_MODULES = test_activation_memory
+
+endif 
+
+# Controller verification
+ifeq ($(DUT),controller)
+
+    VERILOG_SOURCES = ../rtl/controller.sv
+
+    COCOTB_TOPLEVEL = controller
+    COCOTB_TEST_MODULES = test_controller
+
+endif
+
+
+# Full chip verification
+ifeq ($(DUT),tpu)
+
+    VERILOG_SOURCES = ../rtl/processing_element.sv
+    VERILOG_SOURCES += ../rtl/systolic_array.sv
+    VERILOG_SOURCES += ../rtl/input_skew.sv
+    VERILOG_SOURCES += ../rtl/matrix_multiplier.sv
+    VERILOG_SOURCES += ../rtl/requantization.sv
+    VERILOG_SOURCES += ../rtl/requantization_array.sv
+    VERILOG_SOURCES += ../rtl/weight_memory.sv
+    VERILOG_SOURCES += ../rtl/bias_memory.sv
+    VERILOG_SOURCES += ../rtl/activation_memory.sv
+    VERILOG_SOURCES += ../rtl/controller.sv
+    VERILOG_SOURCES += ../rtl/tpu.sv
+
+    COCOTB_TOPLEVEL = tpu
+    COCOTB_TEST_MODULES = test_tpu
+
 endif
 
 # Waveform generation
