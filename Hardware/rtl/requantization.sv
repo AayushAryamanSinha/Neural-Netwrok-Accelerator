@@ -13,10 +13,13 @@ module requantization #(parameter int SHIFT = 24)
 
 
     // Pipeline registers
+    logic signed [32:0] biased_reg;
+    logic [15:0] multiplier_reg;
     logic signed [48:0] product_reg;
     logic signed [48:0] shifted_reg;
 
     // Valid pipeline
+    logic valid_0;
     logic valid_1;
     logic valid_2;
 
@@ -27,7 +30,29 @@ module requantization #(parameter int SHIFT = 24)
                         + $signed({bias[31], bias});
 
 
-    //Bias addition and multiplication
+    //Bias addition
+    always_ff @(posedge clk) begin
+
+        if(reset) begin
+
+            biased_reg <= '0;
+            multiplier_reg <= '0;
+            valid_0 <= 0;
+
+        end
+
+        else begin
+
+            biased_reg <= biased_value;
+            multiplier_reg <= multiplier;
+            valid_0 <= valid_in;
+
+        end
+
+    end
+
+
+    //Multiplication
     always_ff @(posedge clk) begin
 
         if(reset) begin
@@ -39,15 +64,15 @@ module requantization #(parameter int SHIFT = 24)
 
         else begin
 
-            product_reg <= biased_value * $signed({1'b0, multiplier});
-            valid_1 <= valid_in;
+            product_reg <= biased_reg * $signed({1'b0, multiplier_reg});
+            valid_1 <= valid_0;
 
         end
 
     end
 
 
-    //Rounding and arithmetic right shift
+   
     always_ff @(posedge clk) begin
 
         if(reset) begin
@@ -103,4 +128,4 @@ module requantization #(parameter int SHIFT = 24)
 
     end
 
-endmodule 
+endmodule

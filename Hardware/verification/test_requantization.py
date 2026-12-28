@@ -36,7 +36,7 @@ async def test_requantization(dut):
 
     dut._log.info("Reset test passed")
 
-    pipeline = deque([None, None])
+    pipeline = deque([None, None, None])
 
     async def run_cycle(acc, bias, multiplier, valid):
 
@@ -68,7 +68,6 @@ async def test_requantization(dut):
                 f"Expected {expected}, got {actual}"
 
 
-    
     await run_cycle(0, 0, 9696, 1)
     await run_cycle(10000, 0, 9696, 1)
     await run_cycle(-10000, 0, 9696, 1)
@@ -76,17 +75,18 @@ async def test_requantization(dut):
     await run_cycle(5000, -1000, 9696, 1)
     await run_cycle(1000, 500, 48812, 1)
 
-    
+
     await run_cycle(2147483647, 2147483647, 65535, 1)
     await run_cycle(-2147483648, -2147483648, 65535, 1)
 
 
     await run_cycle(0, 0, 0, 0)
     await run_cycle(0, 0, 0, 0)
+    await run_cycle(0, 0, 0, 0)
 
     dut._log.info("Directed tests passed")
 
-    
+
     random.seed(42)
 
     for i in range(10000):
@@ -98,7 +98,8 @@ async def test_requantization(dut):
 
         await run_cycle(acc, bias, multiplier, valid)
 
-    
+
+    await run_cycle(0, 0, 0, 0)
     await run_cycle(0, 0, 0, 0)
     await run_cycle(0, 0, 0, 0)
 

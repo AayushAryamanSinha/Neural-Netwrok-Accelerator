@@ -13,11 +13,11 @@ module controller (clk, reset, start, result_valid, enable, clear_acc, read_enab
     output logic send_valid;
     output logic [2:0] send_row;
 
-    
+    // Results being saved
     output logic write_enable;
     output logic [6:0] write_line;
 
-    
+    // Final scores
     output logic score_valid;
     output logic [3:0] score_index;
 
@@ -37,7 +37,6 @@ module controller (clk, reset, start, result_valid, enable, clear_acc, read_enab
 
     logic [9:0] last_line;
     logic [3:0] last_round;
-
 
 
     always_comb begin
@@ -132,9 +131,10 @@ module controller (clk, reset, start, result_valid, enable, clear_acc, read_enab
 
                 end
 
+              
                 SAVE: begin
 
-                    if(save_count == 2'd2) state <= NEXT;
+                    if(save_count == 2'd3) state <= NEXT;
                     else save_count <= save_count + 1;
 
                 end
@@ -145,13 +145,13 @@ module controller (clk, reset, start, result_valid, enable, clear_acc, read_enab
 
                     if(round != last_round) begin
 
-  
+                  
                         round <= round + 1;
                         state <= CLEAR;
 
                     end else if(layer != 2'd2) begin
 
-                     
+                       
                         round <= '0;
                         layer <= layer + 1;
                         state <= CLEAR;
@@ -175,14 +175,12 @@ module controller (clk, reset, start, result_valid, enable, clear_acc, read_enab
     end
 
 
-    
     always_ff @(posedge clk) begin
 
         if(reset || state == IDLE) weight_line <= '0;
         else if(read_enable) weight_line <= weight_line + 1;
 
     end
-
 
 
     always_ff @(posedge clk) begin
@@ -193,10 +191,8 @@ module controller (clk, reset, start, result_valid, enable, clear_acc, read_enab
     end
 
 
-    
     always_comb begin
 
-     
         enable = 0;
         clear_acc = 0;
         read_enable = 0;
@@ -231,7 +227,6 @@ module controller (clk, reset, start, result_valid, enable, clear_acc, read_enab
 
                 if(layer != 2'd2) send_valid = 1;
 
-                
                 else score_valid = (score_index < 4'd10);
 
             end

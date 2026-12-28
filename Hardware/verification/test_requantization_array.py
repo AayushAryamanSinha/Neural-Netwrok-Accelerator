@@ -29,7 +29,7 @@ async def test_requantization_array(dut):
     await RisingEdge(dut.clk)
     await ReadOnly()
 
-    pipeline = deque([None, None])
+    pipeline = deque([None, None, None])
 
     async def run_cycle(valid):
 
@@ -87,6 +87,7 @@ async def test_requantization_array(dut):
         await run_cycle(random.randint(0, 1))
 
     # Flush pipeline
+    await run_cycle(0)
     await run_cycle(0)
     await run_cycle(0)
 

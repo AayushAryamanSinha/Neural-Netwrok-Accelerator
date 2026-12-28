@@ -59,7 +59,7 @@ def expected_ticks():
 
                     tick(f"SEND {row}")
 
-            for i in range(3):
+            for i in range(4):
 
                 tick(f"SAVE {i}")
 
@@ -92,7 +92,6 @@ async def test_controller(dut):
 
     ticks = expected_ticks()
 
-
     expected_writes = [(0, line) for line in range(128)]
     expected_writes += [(1, line) for line in range(64)]
 
@@ -109,18 +108,17 @@ async def test_controller(dut):
         await FallingEdge(dut.clk)
 
 
-   
     for i in range(5):
 
         await check_idle()
 
-    
+
     for run in range(2):
 
         writes = []
 
-      
-        pipeline = [0, 0, 0]
+        # Results come out of requantization 4 ticks after they go in
+        pipeline = [0, 0, 0, 0]
 
         dut.start.value = 1
 
@@ -156,7 +154,7 @@ async def test_controller(dut):
         dut._log.info(f"Run {run + 1} passed: {len(ticks)} ticks, {len(writes)} lines saved")
 
 
-
+    # Reset in the middle of a run should stop everything
     dut.start.value = 1
 
     await FallingEdge(dut.clk)
